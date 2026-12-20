@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Hind Siliguri", "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Hind Siliguri", monospace;
+  --color-brand: #0F5132;
+  --color-brand-dark: #0A3A24;
+  --color-brand-light: #E8F3EC;
+  --color-canvas: #F6F9F7;
+  --color-surface: #FFFFFF;
+  --color-line: #E0E8E3;
+  --color-ink: #0F1F17;
+  --color-muted: #4B5E53;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  input, select, textarea, button {
+    font-family: inherit;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    opacity: 0.7;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD6CF;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9FB2A7;
+}
+
+/* Print Styles for 58mm, 80mm Thermal Printers & A4 */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #print-root,
+  #print-root * {
+    visibility: visible;
+  }
+
+  #print-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .receipt-paper-58mm {
+    width: 58mm !important;
+    max-width: 58mm !important;
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+    padding: 2mm !important;
+  }
+
+  .receipt-paper-80mm {
+    width: 80mm !important;
+    max-width: 80mm !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    padding: 3mm !important;
+  }
+
+  .receipt-paper-A4 {
+    width: 100% !important;
+    max-width: 190mm !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    padding: 8mm !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

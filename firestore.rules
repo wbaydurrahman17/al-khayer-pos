@@ -1,0 +1,52 @@
+rules_version = '2';
+
+// আল খায়ের ডিজিটাল প্রিন্ট — Firebase Spark (FREE) Plan Security Rules
+// শুধুমাত্র লগইন করা দোকানের মালিক (ownerUid) নিজস্ব ডেটা পড়তে ও লিখতে পারবেন।
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ডিফল্টভাবে সবকিছু বন্ধ
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(ownerUid) {
+      return isSignedIn() && request.auth.uid == ownerUid;
+    }
+
+    function isValidCollection(colName) {
+      return colName in [
+        'categories',
+        'products',
+        'suppliers',
+        'purchases',
+        'customers',
+        'sales',
+        'returns',
+        'duePayments',
+        'services',
+        'serviceSales',
+        'expenseCategories',
+        'expenses',
+        'otherIncomes',
+        'stockAdjustments',
+        'auditLogs',
+        'settings'
+      ];
+    }
+
+    // দোকানের মালিকের ব্যক্তিগত ডেটা স্টোর (অন্য কেউ অ্যাক্সেস করতে পারবে না)
+    match /shops/{ownerUid}/{colName}/{docId} {
+      allow get, list: if isOwner(ownerUid) && isValidCollection(colName);
+      allow create, update: if isOwner(ownerUid)
+        && isValidCollection(colName)
+        && docId.size() <= 128
+        && request.resource.data._ownerUid == request.auth.uid;
+      allow delete: if isOwner(ownerUid) && isValidCollection(colName);
+    }
+  }
+}
