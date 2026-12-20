@@ -27,13 +27,16 @@ import type { SyncConflict, SyncQueueItem, SyncRunResult } from '../types';
 
 const env = import.meta.env;
 
+// Note: Firebase Web app identifiers are public client config; private shop data
+// is protected by Firebase Authentication + owner-only firestore.rules.
+// Environment variables (VITE_FIREBASE_*) still override these defaults if set.
 const firebaseConfig = {
-  apiKey: (env.VITE_FIREBASE_API_KEY as string | undefined)?.trim() || '',
-  authDomain: (env.VITE_FIREBASE_AUTH_DOMAIN as string | undefined)?.trim() || '',
-  projectId: (env.VITE_FIREBASE_PROJECT_ID as string | undefined)?.trim() || '',
-  storageBucket: (env.VITE_FIREBASE_STORAGE_BUCKET as string | undefined)?.trim() || '',
-  messagingSenderId: (env.VITE_FIREBASE_MESSAGING_SENDER_ID as string | undefined)?.trim() || '',
-  appId: (env.VITE_FIREBASE_APP_ID as string | undefined)?.trim() || '',
+  apiKey: (env.VITE_FIREBASE_API_KEY as string | undefined)?.trim() || 'AIzaSyCu1tbpeoDN0_ryrEGuFUQcjzvvSXkp6hE',
+  authDomain: (env.VITE_FIREBASE_AUTH_DOMAIN as string | undefined)?.trim() || 'al-khayer-pos.firebaseapp.com',
+  projectId: (env.VITE_FIREBASE_PROJECT_ID as string | undefined)?.trim() || 'al-khayer-pos',
+  storageBucket: (env.VITE_FIREBASE_STORAGE_BUCKET as string | undefined)?.trim() || 'al-khayer-pos.firebasestorage.app',
+  messagingSenderId: (env.VITE_FIREBASE_MESSAGING_SENDER_ID as string | undefined)?.trim() || '491021094878',
+  appId: (env.VITE_FIREBASE_APP_ID as string | undefined)?.trim() || '1:491021094878:web:82c991df07902d063e974f',
 };
 
 let appInstance: FirebaseApp | null = null;
